@@ -1,6 +1,5 @@
-How to use all this
-
 # Production
+How to deploy and update
 
 ## Initial deployment
 - Clone the repo
