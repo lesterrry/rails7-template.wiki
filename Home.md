@@ -11,6 +11,7 @@ How to deploy and update
 - `passenger-install-apache2-module`
 - edit apache configs
 - `rails secret` -> secrets.yml
+- `rake assets:precompile`
 - probably sort out all the permissions
 - rm cache from tmp/
 - `bundle install` every time after `git pull`
@@ -26,6 +27,7 @@ How to deploy and update
 - `sudo service apache2 stop`
 - `git pull`
 - `bundle install`
+- `rake tmp:clear`
 - `rails assets:clobber`
 - `rails assets:clean`
 - `rake assets:precompile`
