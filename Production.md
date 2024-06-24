@@ -7,11 +7,18 @@
 - `bundle install`
 - `passenger-install-apache2-module`
 - edit apache configs
-- `rails secret` -> secrets.yml
+- **DEPRECATED** `rails secret` -> secrets.yml
+- `rails secret` -> `EDITOR=nano rails credentials:edit`
 - `rake assets:precompile`
 - probably sort out all the permissions
 - rm cache from tmp/
 - `bundle install` every time after `git pull`
+
+## Initial deployment (if using db)
+- `sudo apt install postgresql postgresql-contrib`
+- `psql --version`
+- `trust` to all local in `nano /etc/postgresql/your_postgres_version/main/pg_hba.conf`
+- `sudo service postgresql restart`
 
 ## Pull (basic)
 - `git checkout .` (если вносились локальные изменения)
