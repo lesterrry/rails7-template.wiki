@@ -5,6 +5,7 @@
 - Install libyaml-dev 
 - Install correct version of ruby
 - `bundle install`
+- **DO NOT INSTALL PASSENGER SEPARATELY OF BUNDLE**
 - `passenger-install-apache2-module`
 - edit apache configs
 - **DEPRECATED** `rails secret` -> secrets.yml
