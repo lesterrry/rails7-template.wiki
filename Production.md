@@ -28,16 +28,28 @@
 > [!CAUTION]
 > **DO NOT INSTALL PASSENGER SEPARATELY OF BUNDLE**
 8. edit apache configs
+    ```xml
+   <VirtualHost *:80>
+       ServerName site.aydar.media
+       DocumentRoot /var/www/site/public
+       <Directory /var/www/site/public>
+               AllowOverride all
+               Options -MultiViews
+       </Directory>
+   </VirtualHost>
+    ```
 9. `rails secret` -> `EDITOR=nano rails credentials:edit`
 10. Assets
     ```bash
-    rake assets:precompile
+    rails assets:precompile
     ```
 11. probably sort out all the permissions
-12. rm cache from tmp/
-13. `bundle install` every time after `git pull`
+    ```bash
+    chown -R www-data:volchok project/
+    chmod -R g+rwx project/
+    ```
 
-## Initial deployment (if using db)
+## Initial deployment (if using postgres)
 - `sudo apt install postgresql postgresql-contrib`
 - `psql --version`
 - `trust` to all local in `nano /etc/postgresql/your_postgres_version/main/pg_hba.conf`
@@ -55,6 +67,7 @@
 - `git pull`
 - `bundle install`
 - `rake tmp:clear`
+- probably rm cache from tmp/ manually
 - `rails assets:clobber`
 - `rails assets:clean`
 - `rake assets:precompile`
@@ -62,4 +75,4 @@
 - `sudo service apache2 start`
 
 ## Troubleshooting
-- Logs in _We're sorry_ are here: `/var/log/apache2/error.log`
+- Logs for _We're sorry_ are here: `/var/log/apache2/error.log` or here: `<project>/log/production.log`
