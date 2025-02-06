@@ -1,19 +1,41 @@
 ## Initial deployment
-- Clone the repo
-- Install rbenv
-- Install ruby-build as plugin
-- Install libyaml-dev 
-- Install correct version of ruby
-- `bundle install`
-- **DO NOT INSTALL PASSENGER SEPARATELY OF BUNDLE**
-- `passenger-install-apache2-module`
-- edit apache configs
-- **DEPRECATED** `rails secret` -> secrets.yml
-- `rails secret` -> `EDITOR=nano rails credentials:edit`
-- `rake assets:precompile`
-- probably sort out all the permissions
-- rm cache from tmp/
-- `bundle install` every time after `git pull`
+1. Clone the repo
+2. Install rbenv
+    ```bash
+    apt-get install rbenv
+    ```
+3. Install ruby-build as plugin
+    ```bash
+    git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby-build
+    ```
+4. Install libyaml-dev
+    ```bash
+    apt-get install libyaml-dev
+    ```
+5. Install correct version of ruby
+    ```bash
+    rbenv install
+    ```
+6. Install deps
+    ```bash
+    bundle install
+    ```
+7. Install Apache & Passenger
+    ```bash
+    apt-get install apache2
+    passenger-install-apache2-module
+    ```
+> [!CAUTION]
+> **DO NOT INSTALL PASSENGER SEPARATELY OF BUNDLE**
+8. edit apache configs
+9. `rails secret` -> `EDITOR=nano rails credentials:edit`
+10. Assets
+    ```bash
+    rake assets:precompile
+    ```
+11. probably sort out all the permissions
+12. rm cache from tmp/
+13. `bundle install` every time after `git pull`
 
 ## Initial deployment (if using db)
 - `sudo apt install postgresql postgresql-contrib`
