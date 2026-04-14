@@ -48,6 +48,11 @@
     chown -R www-data:volchok project/
     chmod -R g+rwx project/
     ```
+12. if using db
+    ```bash
+    RAILS_ENV=production rails db:create
+    RAILS_ENV=production rails db:migrate
+    ```
 
 ## Initial deployment (if using postgres)
 - `sudo apt install postgresql postgresql-contrib`
